@@ -57,5 +57,14 @@ class TestProtoDashExplainer(unittest.TestCase):
 
         print(S, W)
 
+    def test_first_weight_is_not_negative(self):
+        # the first candidate points away from the data and has the largest
+        # unconstrained objective, but it needs a negative weight
+        X = np.array([[2., 1.], [2., 1.]])
+        Y = np.array([[0., 1.], [1., 0.], [-2., -1.]])
+        (W, S, _) = ProtodashExplainer().explain(X, Y, m=1)
+        self.assertEqual(S[0], 1)
+        self.assertAlmostEqual(W[0], 2.)
+
 if __name__ == '__main__':
     unittest.main()

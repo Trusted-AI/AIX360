@@ -242,7 +242,7 @@ def HeuristicSetSelection(X, Y, m, kernelType, sigma, optimizer):
                     K = np.dot(newZ, newZ)
 
                 u = meanInnerProductX[i]
-                w = np.max(u / K, 0)
+                w = np.maximum(u / K, 0)
                 incrementSetValue = -0.5 * K * (w ** 2) + (u * w)
 
                 if (incrementSetValue > newCurrSetValue) or (count == 1):
