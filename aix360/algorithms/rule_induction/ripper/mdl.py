@@ -31,6 +31,8 @@ def __theorem_length(
     """
     if k == 0:
         return 0.0
+    if k == n:
+        return np.log2(k)
     p = k / float(n)
     return np.log2(k) + k * np.log2(1 / p) + (n - k) * np.log2(1 / (1 - p))
 

@@ -63,3 +63,21 @@ class TestPredicate(TestCase):
         isFoo = predicate.Predicate(mock_feature, predicate.Relation.EQ, True)
         isNotFoo = predicate.Predicate(mock_feature, predicate.Relation.EQ, False)
         self.assertEqual(-isFoo, isNotFoo)
+
+    def test_evaluate_NEQ_numerical(self):
+        mock_feature = Feature('feature')
+        mock_feature.evaluate = MagicMock(return_value=3.2)
+        assignment = {'feature': 3.2}
+
+        pred = predicate.Predicate(mock_feature, predicate.Relation.NEQ, 3.2 + 1e-6)
+        self.assertFalse(pred.evaluate(assignment))
+        mock_feature.evaluate.assert_called_with(assignment)
+
+        pred = predicate.Predicate(mock_feature, predicate.Relation.NEQ, 3.2 + 1e-5)
+        self.assertTrue(pred.evaluate(assignment))
+        mock_feature.evaluate.assert_called_with(assignment)
+
+    def test_eq_non_predicate_returns_false(self):
+        pred = predicate.Predicate(Feature('feature'), predicate.Relation.EQ, 'foo')
+        self.assertFalse(pred == None)
+        self.assertFalse(pred == 'not a predicate')

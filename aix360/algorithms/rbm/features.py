@@ -507,7 +507,8 @@ class FeatureBinarizerFromTrees(TransformerMixin):
             elif test == '!=':
                 v = X[feature].to_numpy() != value
             elif test == '':
-                v = X[feature].to_numpy() == self.maps[feature].index[1]
+                v = (X[feature].to_numpy() != self.maps[feature].index[0]) if len(self.maps[feature]) == 1 \
+                    else (X[feature].to_numpy() == self.maps[feature].index[1])
             elif test == 'not':
                 v = X[feature].to_numpy() == self.maps[feature].index[0]
             else:

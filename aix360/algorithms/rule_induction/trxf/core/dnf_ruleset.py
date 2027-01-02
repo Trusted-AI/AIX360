@@ -58,6 +58,8 @@ class DnfRuleSet(BooleanEvaluator):
         return 'if\n' + disjunction + '\nthen\n' + str(self._then_part)
 
     def __eq__(self, other):
+        if not isinstance(other, DnfRuleSet):
+            return NotImplemented
         return set_equality(self.conjunctions, other.conjunctions) and self.then_part == other.then_part
 
     def __len__(self):
