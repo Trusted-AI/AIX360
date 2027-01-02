@@ -271,6 +271,21 @@ def test_actions_mean_pandas():
     
     pd.testing.assert_series_equal(result, expected_result)
 
+
+def test_actions_mean_pandas_skips_no_action_token():
+    """
+    Test that actions_mean_pandas skips the no-action token when it is most frequent.
+    """
+    actions = pd.DataFrame({
+        "age": [5, 0, 3],
+        "salary": [1000, 1000, 0],
+        "gender": ["NoChange", "NoChange", "Female"]
+    })
+
+    result = actions_mean_pandas(actions, ["age", "salary"], ["gender"], "NoChange")
+
+    assert result["gender"] == "Female"
+
 def test_decide_cluster_method_kmeans():
     """Test that 'KMeans' method returns KMeansMethod instance."""
     n_clusters = 3

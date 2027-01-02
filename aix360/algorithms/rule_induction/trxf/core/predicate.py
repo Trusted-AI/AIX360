@@ -63,7 +63,8 @@ class Predicate(BooleanEvaluator):
             return math.isclose(feature_val, self.value, abs_tol=ABS_TOL) if is_number(self.value) \
                 else feature_val == self.value
         elif self.relation == Relation.NEQ:
-            return feature_val != self.value
+            return not math.isclose(feature_val, self.value, abs_tol=ABS_TOL) if is_number(self.value) \
+                else feature_val != self.value
         elif self.relation == Relation.GE:
             return feature_val >= self.value
         elif self.relation == Relation.GT:
@@ -87,6 +88,8 @@ class Predicate(BooleanEvaluator):
         return ' '.join([str(self.feature), str(self.relation.value), str(self.value)])
 
     def __eq__(self, other):
+        if not isinstance(other, Predicate):
+            return NotImplemented
         return self.feature == other.feature and self.relation == other.relation and self.value == other.value
 
 

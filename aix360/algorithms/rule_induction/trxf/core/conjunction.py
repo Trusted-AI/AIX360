@@ -44,6 +44,8 @@ class Conjunction(BooleanEvaluator):
             return ' ^ '.join(['['+str(x)+']' for x in self._predicates])
 
     def __eq__(self, other):
+        if not isinstance(other, Conjunction):
+            return NotImplemented
         return set_equality(self.predicates, other.predicates)
 
     def __len__(self):

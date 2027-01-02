@@ -217,7 +217,7 @@ def actions_mean_pandas(
             value_cnts = actions[col].value_counts()
             most_freq = (
                 value_cnts.index[0]
-                if value_cnts.index[0] != categorical_features
+                if value_cnts.index[0] != categorical_no_action_token
                 else value_cnts.index[1]
             )
             ret[col] = most_freq
